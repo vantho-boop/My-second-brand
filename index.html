@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Brain — Private Knowledge Workspace</title>
+  <meta name="description" content="Không gian lưu trữ và kết nối tri thức cá nhân theo phong cách Obsidian — hỗ trợ Markdown, Wikilinks, Backlinks, Graph View và lưu trữ cục bộ riêng tư." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Cpath d='M16 5L25 11.5V20.5L16 27L7 20.5V11.5L16 5Z' fill='none' stroke='%23e2a03f' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e2a03f'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Leftmost Icon Ribbon -->
+    <nav class="ribbon" aria-label="Công cụ chính">
+      <div class="ribbon-top">
+        <button id="btn-toggle-left" class="ribbon-btn active" title="Ẩn/Hiện thanh điều hướng (Ctrl+B)" aria-label="Toggle Explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <button id="btn-quick-search" class="ribbon-btn" title="Tìm kiếm nhanh / Command Palette (Ctrl+K)" aria-label="Quick Switcher">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="btn-graph-view" class="ribbon-btn" title="Mở Knowledge Graph (Ctrl+G)" aria-label="Graph View">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M8.2 7.2 15.5 7"/><path d="M6.5 8.5 7 15.5"/><path d="M16.5 9.2 9 16.2"/><path d="M9.5 17.5 14.5 17"/></svg>
+        </button>
+        <button id="btn-daily-note" class="ribbon-btn" title="Ghi chú hôm nay (Daily Note)" aria-label="Daily Note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>
+        </button>
+        <button id="btn-new-note-ribbon" class="ribbon-btn" title="Tạo ghi chú mới (Ctrl+N)" aria-label="New Note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </button>
+      </div>
+      <div class="ribbon-bottom">
+        <button id="btn-vault-sync" class="ribbon-btn" title="Quản lý Vault (Import / Export / Local Folder)" aria-label="Vault Manager">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <button id="btn-theme-toggle" class="ribbon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Toggle Theme">
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="btn-toggle-right" class="ribbon-btn active" title="Ẩn/Hiện Backlinks & Outline" aria-label="Toggle Right Panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Left Sidebar: File Explorer, Search & Tags -->
+    <aside id="left-sidebar" class="sidebar left-sidebar" aria-label="Trình quản lý ghi chú">
+      <div class="sidebar-header">
+        <div class="vault-badge">
+          <span class="vault-dot"></span>
+          <span id="vault-name-label" class="vault-title">My Second Brain</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-new-note" class="icon-btn" title="Ghi chú mới">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button id="btn-new-folder" class="icon-btn" title="Thư mục mới">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-tabs" role="tablist">
+        <button class="sidebar-tab active" data-panel="files" role="tab" aria-selected="true">Tệp</button>
+        <button class="sidebar-tab" data-panel="search" role="tab" aria-selected="false">Tìm kiếm</button>
+        <button class="sidebar-tab" data-panel="tags" role="tab" aria-selected="false">Thẻ (#)</button>
+      </div>
+
+      <div id="panel-files" class="sidebar-panel active">
+        <div id="starred-section" class="tree-section hidden">
+          <div class="section-label">Đã ghim</div>
+          <div id="starred-list" class="file-list"></div>
+        </div>
+        <div class="tree-section">
+          <div class="section-label">Kho tri thức</div>
+          <div id="file-tree" class="file-tree"></div>
+        </div>
+      </div>
+
+      <div id="panel-search" class="sidebar-panel">
+        <div class="search-box">
+          <input id="sidebar-search-input" type="search" placeholder="Tìm tiêu đề, nội dung, #tag..." autocomplete="off" />
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div id="panel-tags" class="sidebar-panel">
+        <div id="tags-list" class="tags-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="vault-stats">0 ghi chú</span>
+        <span class="privacy-pill" title="Dữ liệu được lưu cục bộ trên trình duyệt của bạn">Local & Private</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Top Tab Bar -->
+      <header class="tab-bar">
+        <div id="tabs-container" class="tabs-container" role="tablist"></div>
+        <div class="tab-bar-actions">
+          <button id="btn-mobile-menu" class="icon-btn mobile-only" title="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Note View -->
+      <section id="note-workspace" class="note-workspace">
+        <!-- Note Toolbar -->
+        <div class="note-toolbar">
+          <div class="breadcrumbs" id="note-breadcrumbs"></div>
+          <div class="note-controls">
+            <div class="mode-switcher" role="group" aria-label="Chế độ xem">
+              <button id="mode-edit" class="mode-btn" data-mode="edit" title="Chỉ chỉnh sửa">Edit</button>
+              <button id="mode-split" class="mode-btn active" data-mode="split" title="Chia đôi (Edit + Preview)">Split</button>
+              <button id="mode-read" class="mode-btn" data-mode="read" title="Chỉ đọc">Read</button>
+            </div>
+            <button id="btn-star-note" class="icon-btn" title="Ghim ghi chú">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button id="btn-export-md" class="icon-btn" title="Tải xuống file .md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button id="btn-delete-note" class="icon-btn danger" title="Xóa ghi chú">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Note Title & Quick Format Bar -->
+        <div class="note-header-bar">
+          <input id="note-title-input" class="note-title-input" type="text" placeholder="Tiêu đề ghi chú..." autocomplete="off" />
+          <div class="format-bar" aria-label="Định dạng nhanh">
+            <button data-fmt="bold" title="In đậm (Ctrl+B)"><strong>B</strong></button>
+            <button data-fmt="italic" title="In nghiêng (Ctrl+I)"><em>I</em></button>
+            <button data-fmt="code" title="Code inline"><code>&lt;/&gt;</code></button>
+            <button data-fmt="h2" title="Tiêu đề H2">H2</button>
+            <button data-fmt="quote" title="Trích dẫn / Callout">”</button>
+            <button data-fmt="task" title="Danh sách việc cần làm">☑</button>
+            <button data-fmt="wikilink" title="Chèn liên kết [[Note]]">[[ ]]</button>
+          </div>
+        </div>
+
+        <!-- Editor & Preview Panes -->
+        <div id="editor-container" class="editor-container mode-split">
+          <div class="editor-pane">
+            <textarea id="markdown-editor" spellcheck="true" placeholder="Bắt đầu viết bằng Markdown... Gõ [[ để liên kết ghi chú khác hoặc #tag để gắn nhãn."></textarea>
+            <!-- Wikilink Autocomplete Popup -->
+            <div id="wikilink-popup" class="wikilink-popup hidden" role="listbox"></div>
+          </div>
+          <div class="preview-pane">
+            <article id="markdown-preview" class="markdown-body"></article>
+          </div>
+        </div>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+          <div class="status-left">
+            <span id="status-words">0 từ</span>
+            <span class="sep">·</span>
+            <span id="status-chars">0 ký tự</span>
+            <span class="sep">·</span>
+            <span id="status-links">0 liên kết</span>
+          </div>
+          <div class="status-right">
+            <span id="status-saved">Đã lưu cục bộ</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Full Graph View Overlay -->
+      <section id="graph-workspace" class="graph-workspace hidden" aria-label="Knowledge Graph">
+        <div class="graph-toolbar">
+          <div class="graph-title-group">
+            <h2>Knowledge Graph</h2>
+            <span id="graph-stats" class="graph-stats">0 nút · 0 liên kết</span>
+          </div>
+          <div class="graph-controls">
+            <input id="graph-filter-input" type="search" placeholder="Lọc nút theo tên hoặc #tag..." />
+            <label class="checkbox-label">
+              <input id="graph-show-orphans" type="checkbox" checked />
+              <span>Hiện ghi chú đơn lẻ</span>
+            </label>
+            <button id="btn-graph-reset" class="btn-secondary">Căn giữa</button>
+            <button id="btn-close-graph" class="btn-primary">Quay lại ghi chú</button>
+          </div>
+        </div>
+        <div class="graph-canvas-wrap">
+          <canvas id="graph-canvas"></canvas>
+          <div id="graph-tooltip" class="graph-tooltip hidden"></div>
+          <div class="graph-legend">
+            <span>Kéo để di chuyển · Cuộn để phóng to/thu nhỏ · Nhấp vào nút để mở ghi chú</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar: Backlinks, Outgoing Links, Outline & Local Graph -->
+    <aside id="right-sidebar" class="sidebar right-sidebar" aria-label="Thông tin liên kết">
+      <div class="sidebar-tabs" role="tablist">
+        <button class="right-tab active" data-rpanel="links" role="tab">Liên kết</button>
+        <button class="right-tab" data-rpanel="outline" role="tab">Mục lục</button>
+      </div>
+
+      <div id="rpanel-links" class="right-panel active">
+        <div class="inspector-section">
+          <div class="section-label">Local Graph</div>
+          <div class="local-graph-wrap">
+            <canvas id="local-graph-canvas" width="248" height="170"></canvas>
+          </div>
+        </div>
+
+        <div class="inspector-section">
+          <div class="section-label">
+            <span>Backlinks (Liên kết đến)</span>
+            <span id="backlinks-count" class="count-badge">0</span>
+          </div>
+          <div id="backlinks-list" class="backlinks-list"></div>
+        </div>
+
+        <div class="inspector-section">
+          <div class="section-label">
+            <span>Đề cập chưa liên kết</span>
+            <span id="unlinked-count" class="count-badge">0</span>
+          </div>
+          <div id="unlinked-list" class="backlinks-list"></div>
+        </div>
+
+        <div class="inspector-section">
+          <div class="section-label">
+            <span>Liên kết đi</span>
+            <span id="outgoing-count" class="count-badge">0</span>
+          </div>
+          <div id="outgoing-list" class="backlinks-list"></div>
+        </div>
+      </div>
+
+      <div id="rpanel-outline" class="right-panel">
+        <div class="inspector-section">
+          <div class="section-label">Cấu trúc tài liệu</div>
+          <div id="outline-list" class="outline-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="command-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-box command-box">
+      <div class="command-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="command-input" type="text" placeholder="Tìm ghi chú, tạo mới hoặc chạy lệnh..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="command-results" class="command-results"></div>
+    </div>
+  </div>
+
+  <!-- Vault Manager Modal -->
+  <div id="vault-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quản lý Vault">
+    <div class="modal-box vault-modal-box">
+      <div class="modal-header">
+        <h3>Quản lý Vault & Sao lưu</h3>
+        <button id="btn-close-vault-modal" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Toàn bộ ghi chú được lưu trữ <strong>100% cục bộ</strong> trong trình duyệt (LocalStorage) để đảm bảo quyền riêng tư tuyệt đối. Bạn có thể đồng bộ với thư mục trên máy hoặc xuất/nhập dữ liệu bất kỳ lúc nào.
+        </p>
+
+        <div class="vault-action-grid">
+          <div class="vault-card">
+            <h4>Nhập file Markdown (.md)</h4>
+            <p>Chọn một hoặc nhiều file <code>.md</code> từ máy tính để đưa vào Vault.</p>
+            <input id="input-import-md" type="file" accept=".md,.markdown,.txt" multiple hidden />
+            <button id="btn-import-md" class="btn-secondary">Chọn file .md</button>
+          </div>
+
+          <div class="vault-card">
+            <h4>Xuất toàn bộ Vault (.json)</h4>
+            <p>Sao lưu tất cả thư mục và ghi chú thành một tệp JSON duy nhất.</p>
+            <button id="btn-export-vault" class="btn-secondary">Tải bản sao lưu</button>
+          </div>
+
+          <div class="vault-card">
+            <h4>Khôi phục Vault (.json)</h4>
+            <p>Nhập lại dữ liệu từ tệp sao lưu <code>.json</code> đã xuất trước đó.</p>
+            <input id="input-import-json" type="file" accept=".json" hidden />
+            <button id="btn-import-json" class="btn-secondary">Khôi phục JSON</button>
+          </div>
+
+          <div class="vault-card">
+            <h4>Đọc thư mục máy tính</h4>
+            <p>Nạp các file <code>.md</code> từ thư mục Obsidian trên máy (Chrome/Edge).</p>
+            <button id="btn-open-local-dir" class="btn-secondary">Mở thư mục</button>
+          </div>
+        </div>
+
+        <div class="vault-danger-zone">
+          <div>
+            <strong>Khôi phục dữ liệu mẫu</strong>
+            <span>Đưa Vault về trạng thái hướng dẫn ban đầu.</span>
+          </div>
+          <button id="btn-reset-demo" class="btn-danger-outline">Reset mẫu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
