@@ -123,8 +123,234 @@ Mục tiêu quý này là hoàn thiện không gian [[Chào mừng đến với 
       }
     ],
     openTabIds: ['n-welcome', 'n-zettelkasten'],
-    activeNoteId: 'n-welcome'
+    activeNoteId: 'n-welcome',
+    installedPacks: []
   };
+
+  const ANTIGRAVITY_PACK = {
+    packId: 'antigravity-v1',
+    folder: { id: 'f-antigravity', name: '04 - Antigravity Knowledge', open: true },
+    notes: [
+      {
+        id: 'n-agy-overview',
+        title: 'Tổng quan hệ sinh thái Antigravity',
+        folderId: 'f-antigravity',
+        starred: true,
+        updatedAt: Date.now(),
+        content: `# Tổng quan hệ sinh thái Antigravity
+
+Đây là bản đồ tri thức tổng hợp toàn bộ **kỹ năng (Skills)**, **lệnh tắt (Slash Commands)** và **quy trình làm việc (Workflows)** trong Antigravity.
+
+> [!TIP] Cách sử dụng bộ tri thức này
+> Mở **Knowledge Graph** (\`Ctrl + G\`) để xem cách các kỹ năng liên kết với nhau, hoặc dùng **Command Palette** (\`Ctrl + K\`) để tra cứu nhanh từng quy trình.
+
+## Bản đồ các chủ đề chính
+
+- [[Antigravity Slash Commands]] — Các lệnh điều phối nhanh như \`/goal\`, \`/plan\`, \`/grill-me\`, \`/teamwork\`
+- [[Kỹ năng Web App Development]] — Thiết kế UI/UX, Vanilla CSS, tránh các lỗi thẩm mỹ phổ biến và tối ưu SEO
+- [[Kỹ năng GitHub & Git CLI]] — Quy trình làm việc với \`gh\`, Pull Request, Issues và debug GitHub Actions
+- [[Hệ sinh thái Google Workspace CLIs]] — Kết nối và tự động hóa \`gdrive\`, \`gdocs\`, \`gsheets\`, \`gslides\`
+- [[Generative UI & Artifacts]] — Tạo widget tương tác, báo cáo Markdown, biểu đồ Mermaid và URL Bookmarks
+- [[Subagents & Tự động hóa môi trường]] — Điều phối tác vụ song song bằng Subagents, \`env-setup\` và \`migrate-workflows\`
+
+#antigravity #moc #kienthuc`
+      },
+      {
+        id: 'n-agy-commands',
+        title: 'Antigravity Slash Commands',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 60000,
+        content: `# Antigravity Slash Commands
+
+Slash Commands là các phím tắt giúp kích hoạt nhanh chế độ làm việc chuyên biệt trong Antigravity.
+
+| Lệnh | Mục đích | Khi nào nên dùng |
+| :--- | :--- | :--- |
+| \`/goal\` | Chạy tác vụ dài hạn, tự kiểm tra kỹ cho tới khi đạt mục tiêu | Tác vụ lớn cần độ chính xác cao, chạy xuyên suốt |
+| \`/plan\` | Lập kế hoạch từng bước chi tiết trước khi viết code | Tính năng phức tạp, nhiều file hoặc kiến trúc mới |
+| \`/grill-me\` | Phỏng vấn tương tác để làm rõ thiết kế & yêu cầu | Khi ý tưởng còn mơ hồ, cần chốt quyết định kỹ thuật |
+| \`/teamwork\` | Điều phối đội ngũ nhiều agent tự động phối hợp | Dự án lớn có thể chia nhiều luồng song song |
+
+> [!NOTE] Mẹo kết hợp
+> Với dự án mới, hãy bắt đầu bằng \`/grill-me\` hoặc \`/plan\`, sau đó triển khai theo [[Kỹ năng Web App Development]] và quản lý mã nguồn qua [[Kỹ năng GitHub & Git CLI]].
+
+Quay lại: [[Tổng quan hệ sinh thái Antigravity]]
+
+#antigravity #commands #workflow`
+      },
+      {
+        id: 'n-agy-webapp',
+        title: 'Kỹ năng Web App Development',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 120000,
+        content: `# Kỹ năng Web App Development
+
+Hướng dẫn xây dựng ứng dụng web thẩm mỹ cao, nhanh và chuẩn UX trong Antigravity.
+
+## Công nghệ & Quy chuẩn cốt lõi
+
+- **Core**: HTML5 ngữ nghĩa (semantic), Vanilla CSS (chỉ dùng TailwindCSS khi được yêu cầu rõ), JavaScript sạch.
+- **Framework**: Chỉ dùng Next.js / Vite / React khi bài toán thực sự cần web app phức tạp.
+- **Thẩm mỹ (Aesthetics)**:
+  - Thiết kế hướng công năng (**Function-Driven Design**), loại bỏ chi tiết thừa.
+  - Bảng màu hài hòa (HSL), typography rõ ràng từ Google Fonts, hiệu ứng hover/micro-animation tinh tế.
+  - Đầy đủ responsive trên desktop và mobile.
+
+## Các lỗi thiết kế cần tránh (Forbidden Clichés)
+
+- [x] Không lạm dụng giao diện Dashboard cho tác vụ không cần Dashboard
+- [x] Không dùng chữ tím / viền neon tím trên nền tối
+- [x] Không dùng nền lưới (grid background) hay hạt mesh gây rối mắt
+- [x] Không nhồi nhét quá nhiều card lồng nhau hoặc icon trang trí vô nghĩa
+
+## Quy trình triển khai 5 bước
+
+1. **Plan & Understand**: Phân tích mục tiêu người dùng và phác thảo tính năng cốt lõi.
+2. **Build Foundation**: Xây dựng hệ thống Design Tokens trong \`styles.css\`.
+3. **Create Components**: Tạo các thành phần tái sử dụng, đồng nhất.
+4. **Assemble Pages**: Lắp ráp luồng điều hướng và kiểm tra responsive.
+5. **Polish & SEO**: Tối ưu \`<title>\`, \`<meta description>\`, một \`<h1>\` duy nhất và hiệu năng tải trang.
+
+Liên kết: [[Tổng quan hệ sinh thái Antigravity]] · [[Generative UI & Artifacts]]
+
+#antigravity #frontend #webdev #design`
+      },
+      {
+        id: 'n-agy-github',
+        title: 'Kỹ năng GitHub & Git CLI',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 180000,
+        content: `# Kỹ năng GitHub & Git CLI
+
+Mọi thao tác với GitHub trong Antigravity đều đi qua CLI chính thức \`gh\` (đã cấu hình sẵn xác thực).
+
+## Các lệnh thường dùng
+
+\`\`\`bash
+# Kiểm tra đăng nhập & thông tin repo
+gh auth status
+gh repo view owner/repo --json name,isPrivate,url
+
+# Làm việc với Pull Request
+gh pr list -R owner/repo --state open --limit 20
+gh pr view 123 -R owner/repo
+gh pr checks 123 -R owner/repo
+gh pr create --base main --head my-branch --title "..." --body "..."
+\`\`\`
+
+## Debug GitHub Actions bị lỗi
+
+\`\`\`bash
+gh run list -R owner/repo --limit 10
+gh run view <run-id> -R owner/repo --log-failed | tail -200
+\`\`\`
+
+> [!WARNING] Nguyên tắc an toàn
+> Các thao tác ghi trên GitHub (tạo PR, comment, merge, issue, release) hiển thị công khai với người khác — chỉ thực hiện khi có yêu cầu rõ ràng.
+
+Xem thêm: [[Tổng quan hệ sinh thái Antigravity]] · [[Subagents & Tự động hóa môi trường]]
+
+#antigravity #github #git #devops`
+      },
+      {
+        id: 'n-agy-gworkspace',
+        title: 'Hệ sinh thái Google Workspace CLIs',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 240000,
+        content: `# Hệ sinh thái Google Workspace CLIs
+
+Antigravity tích hợp sẵn bộ công cụ dòng lệnh cho Google Workspace tại \`/opt/antigravity/bin\`:
+
+| Skill / CLI | Phạm vi sử dụng |
+| :--- | :--- |
+| **gdrive** | Tìm kiếm, duyệt thư mục, tải lên/xuống, chia sẻ quyền và xuất file Drive |
+| **gdocs** | Đọc, tạo, chỉnh sửa, định dạng bảng/ảnh, đồng bộ Markdown với Google Docs |
+| **gsheets** | Đọc/ghi ô tính, định dạng, sắp xếp, tạo biểu đồ, import CSV vào Google Sheets |
+| **gslides** | Tạo, tóm tắt, chỉnh sửa và xuất bài thuyết trình Google Slides |
+| **gcalendar** | Tra cứu và quản lý lịch hẹn trên Google Calendar |
+
+> [!TIP] Quy trình tìm & sửa tài liệu
+> Nếu chỉ có tên tài liệu mà chưa có ID, luôn dùng **gdrive** để tìm Document ID trước, sau đó mới dùng **gdocs** hoặc **gsheets** để thao tác nội dung.
+
+Liên kết: [[Tổng quan hệ sinh thái Antigravity]]
+
+#antigravity #googleworkspace #productivity`
+      },
+      {
+        id: 'n-agy-artifacts',
+        title: 'Generative UI & Artifacts',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 300000,
+        content: `# Generative UI & Artifacts
+
+Antigravity sử dụng **Artifacts** và **Generative UI** để trình bày thông tin trực quan thay vì chỉ xuất văn bản thuần.
+
+## Khi nào dùng Artifacts?
+
+- Báo cáo phân tích dài, kế hoạch triển khai, nhật ký thử nghiệm.
+- Tệp HTML tự chạy (\`.html\`) để xem trước giao diện hoặc widget tương tác.
+- **URL Artifacts (\`.url.json\`)**: Ghim liên kết PR, tài liệu Google Docs đã chỉnh sửa hoặc trang web vừa deploy (như trang GitHub Pages của [[Tổng quan hệ sinh thái Antigravity]]).
+
+## Định dạng hỗ trợ trong Markdown Artifact
+
+- **GitHub Alerts**: \`> [!NOTE]\`, \`> [!TIP]\`, \`> [!IMPORTANT]\`, \`> [!WARNING]\`, \`> [!CAUTION]\`
+- **Mermaid Diagrams**: \`flowchart TD/LR\`, \`sequenceDiagram\`, \`stateDiagram-v2\`, \`classDiagram\`, \`erDiagram\`, \`xychart-beta\`
+- **LaTeX / KaTeX**: Công thức toán học inline \`$...$\` hoặc block \`$$...$$\`
+
+Liên kết: [[Kỹ năng Web App Development]] · [[Tổng quan hệ sinh thái Antigravity]]
+
+#antigravity #ui #artifacts #visualization`
+      },
+      {
+        id: 'n-agy-subagents',
+        title: 'Subagents & Tự động hóa môi trường',
+        folderId: 'f-antigravity',
+        starred: false,
+        updatedAt: Date.now() - 360000,
+        content: `# Subagents & Tự động hóa môi trường
+
+## Làm việc với Subagents
+
+- **\`research\`**: Subagent chỉ đọc, tối ưu cho việc khảo sát codebase lớn hoặc tìm kiếm tài liệu nhiều bước mà không làm đầy ngữ cảnh chính.
+- **\`self\`**: Kế thừa toàn bộ công cụ và cấu hình của agent chính để xử lý tác vụ song song.
+- **\`define_subagent\`**: Tự định nghĩa subagent chuyên biệt cho một nhiệm vụ lặp lại.
+
+## Tự động hóa môi trường & Skill
+
+- **\`env-setup\`**: Tự động kiểm tra repository, cài đặt dependencies, chạy thử build/test và lưu lại script cài đặt.
+- **\`migrate-workflows\`**: Chuyển đổi các workflow cũ sang chuẩn \`SKILL.md\` hiện đại.
+
+> [!NOTE] Phối hợp nhóm
+> Khi dự án có nhiều hạng mục độc lập, bạn có thể dùng lệnh \`/teamwork\` trong [[Antigravity Slash Commands]] hoặc kết hợp với [[Kỹ năng GitHub & Git CLI]].
+
+Quay lại: [[Tổng quan hệ sinh thái Antigravity]]
+
+#antigravity #subagents #automation`
+      }
+    ]
+  };
+
+  function mergeAntigravityPack(vault) {
+    if (!Array.isArray(vault.installedPacks)) vault.installedPacks = [];
+    if (vault.installedPacks.includes(ANTIGRAVITY_PACK.packId)) return false;
+
+    if (!vault.folders.some(f => f.id === ANTIGRAVITY_PACK.folder.id)) {
+      vault.folders.push(structuredClone(ANTIGRAVITY_PACK.folder));
+    }
+    const existingIds = new Set(vault.notes.map(n => n.id));
+    for (const note of ANTIGRAVITY_PACK.notes) {
+      if (!existingIds.has(note.id)) {
+        vault.notes.push(structuredClone(note));
+      }
+    }
+    vault.installedPacks.push(ANTIGRAVITY_PACK.packId);
+    return true;
+  }
 
   let state = loadState();
   let leftCollapsed = false;
@@ -185,18 +411,29 @@ Mục tiêu quý này là hoàn thiện không gian [[Chào mừng đến với 
 
   // --- Persistence ---
   function loadState() {
+    let vault = null;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0) {
-          return parsed;
+          vault = parsed;
         }
       }
     } catch (e) {
       console.warn('Could not load vault from localStorage:', e);
     }
-    return structuredClone(DEFAULT_VAULT);
+    if (!vault) {
+      vault = structuredClone(DEFAULT_VAULT);
+    }
+    if (mergeAntigravityPack(vault)) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(vault));
+      } catch (e) {
+        console.warn('Could not persist merged pack:', e);
+      }
+    }
+    return vault;
   }
 
   function saveState(immediate = false) {
